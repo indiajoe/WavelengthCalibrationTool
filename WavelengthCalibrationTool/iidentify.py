@@ -99,7 +99,7 @@ def SelectLinesInteractively(SpectrumX,SpectrumY,ExtraUserInput=None,comm_pipe=N
     try:
         span = SpanSelector(ax, onselect, 'horizontal', useblit=True,
                             props=span_style)
-    except TrypeError:
+    except TypeError:
         span = SpanSelector(ax, onselect, 'horizontal', useblit=True,
                             rectprops=span_style)
 
