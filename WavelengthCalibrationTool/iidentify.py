@@ -66,7 +66,10 @@ def SelectLinesInteractively(SpectrumX,SpectrumY,ExtraUserInput=None,comm_pipe=N
                                           AmpisBkgSubtracted=False,Sigma = LineSigma,
                                           WindowStartEnd = None)
             if PlotedLines:
-                ax.lines.remove(PlotedLines[-1])  # Remove the last entry in the plotedlines
+                # ax.lines.remove(PlotedLines[-1])  # Remove the last entry in the plotedlines
+                # Artist.remove() works on all Matplotlib versions; ax.lines.remove()
+                # vails on Matplotlib >= 3.7 where ax.lines is an immutable ArtistList.
+                PlotedLines[-1].remove()
             IndxCenter = NearestIndex(SpectrumX,Model_fit.mean_0.value)
             SliceToPlotX = SpectrumX[max(0,int(IndxCenter-5*LineSigma)):min(int(IndxCenter+5*LineSigma+1),len(SpectrumX)+1)]
             linefit, =  ax.plot(SliceToPlotX,Model_fit(SliceToPlotX),color='r')
